@@ -1,5 +1,4 @@
 # **WORK IN PROGRESS**
-# FROM version 0.20.5
 
 # Changes in 0.20.5
 * Exercise type are now exported in text
@@ -35,9 +34,13 @@ On Database export, files are exported to the Download folder:
 | custom_name| mandatory  | string | Name of the body part |
 | custom_picture | optional | string | NOT SUPPORTED YET |
 
-Note:a body part and a muscle is different even is both could be linked. 
-A body part is something that you can **measure **in cm or in (size of the right biceps for example or size of hips).
-A muscle is something that you can **use **like quadriceps. The muscle list cannot be edited in the app.
+***
+**Note:** A body part and a muscle is different even is both could be linked. 
+
+* A body part is something that you can **measure ** in cm or in (size of the right biceps for example or size of hips).
+* A muscle is something that you can **use ** like quadriceps. The muscle list cannot be edited in the app.
+
+***
 
 ```
 table,custom_name,custom_picture
