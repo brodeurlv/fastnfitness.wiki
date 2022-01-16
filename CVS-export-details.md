@@ -31,19 +31,19 @@ On Database export, files are exported to the Download folder:
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
 |TABLE| mandatory  | string | Has to be "EFfontes" |
-|date| mandatory  | date | Date of the record in YYYY-MM-DD |
-|time| mandatory  | time| Time of the record in HH:MM:SS |
-|machine| mandatory  | string | Name of the exercise |
-|type| mandatory  | string enum: "strengh", "cardio", "isometric"| Type of Exercise |
+|DATE| mandatory  | date | Date of the record in YYYY-MM-DD |
+|TIME| mandatory  | time| Time of the record in HH:MM:SS |
+|EXERCISE| mandatory  | string | Name of the exercise |
+|EXERCISE_TYPE| mandatory  | string enum: "strengh", "cardio", "isometric"| Type of Exercise |
 |SETS| mandatory  | integer| Nb of sets |
-|repetition| optional | integer| Nb of repetitions |
+|REPS| optional | integer| Nb of repetitions |
 |WEIGHT| optional | float | Weight of strengh exercises with the _**unit**_ unit |
-|unit| optional | string enum : "kg", "lb", "st" | Weight unit |
-|seconds| optional | integer| Duration of isometric exercises |
-|distance| optional | float | Distance for cardio exercises |
-|distance_unit| optional | string enum : "km", "miles"| Distance unit |
-|duration| optional | integer | Time length for cardio exercises |
-|notes| optional | string | Stored but not displayed in app |
+|WEIGHT_UNIT| optional | string enum : "kg", "lb", "st" | Weight unit |
+|SECONDS| optional | integer| Duration of isometric exercises |
+|DISTANCE| optional | float | Distance for cardio exercises |
+|DISTANCE_UNIT| optional | string enum : "km", "miles"| Distance unit |
+|DURATION| optional | integer | Time length for cardio exercises |
+|NOTES| optional | string | Stored but not displayed in app |
 |RECORD_TYPE| mandatory  | string enum : "free_record", "program_record", "program_template" | "free_record" is a record that has been created from a free workout. "program_record" is a record that has been created from a program workout. "program_template" is a record created from the program editor to tell which exercise needs to be done. |
 |PROGRAM_NAME| optional | string | Name of the program for "program_record" and "program_template". If no program with this name exists then it is created automatically. If there is already a program with this name, then it is added to the program. |
 |TEMPLATE_SETS| optional | integer| Nb of sets |
@@ -56,16 +56,21 @@ On Database export, files are exported to the Download folder:
 |TEMPLATE_DURATION| optional | integer| Time length for cardio exercises   |
 |TEMPLATE_REST_TIME| optional | integer | How much time to rest after this exercise |
 |TEMPLATE_ORDER| optional | integer | Order in the program |
+|TEMPLATE_RECORD_STATUS| optional | string enum : "success", "failed", "none" | Status of the record |
 
 
 
 ```
-table,date,time,machine,type,sets,repetition,weight,unit,seconds,distance,distance_unit,duration,notes,RECORD_TYPE,program_name,TEMPLATE_SETS,TEMPLATE_REPS,TEMPLATE_WEIGHT,TEMPLATE_WEIGHT_UNIT,TEMPLATE_SECONDS,TEMPLATE_DISTANCE,TEMPLATE_DISTANCE_UNIT,TEMPLATE_DURATION,TEMPLATE_REST_TIME,TEMPLATE_ORDER
-EFfontes,2022-01-12,18:10:59,Example 2,strength,1,10,30.0,kg,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0
-EFfontes,2022-01-12,18:10:52,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0
-EFfontes,2022-01-12,18:10:52,Example 2,strength,1,10,20.0,st,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0
-EFfontes,2022-01-10,21:42:01,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Template 1,1,10,60.0,lb,0,0.0,km,0,60,0
-EFfontes,2022-01-10,21:42:01,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Template 1,1,10,60.0,lb,0,0.0,km,0,60,0
+TABLE,DATE,TIME,EXERCISE,EXERCISE_TYPE,SETS,REPS,WEIGHT,WEIGHT_UNIT,SECONDS,DISTANCE,DISTANCE_UNIT,DURATION,NOTES,RECORD_TYPE,PROGRAM_NAME,TEMPLATE_SETS,TEMPLATE_REPS,TEMPLATE_WEIGHT,TEMPLATE_WEIGHT_UNIT,TEMPLATE_SECONDS,TEMPLATE_DISTANCE,TEMPLATE_DISTANCE_UNIT,TEMPLATE_DURATION,TEMPLATE_REST_TIME,TEMPLATE_ORDER,TEMPLATE_RECORD_STATUS
+RECORD,2022-01-16,08:05:19,Iso Machine,isometric,1,0,60.0,lb,60,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0,none
+RECORD,2022-01-15,21:16:09,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Template 1,1,10,60.0,lb,0,0.0,km,0,60,0,success
+RECORD,2022-01-15,21:15:52,NewRecord,cardio,0,0,0.0,kg,0,10.0,km,600000,,program_record,Template 1,0,0,0.0,kg,0,10.0,km,600000,60,0,success
+RECORD,2022-01-12,18:11:05,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Template 1,1,10,60.0,lb,0,0.0,km,0,60,0,success
+RECORD,2022-01-12,18:10:59,Example 2,strength,1,10,30.0,kg,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0,none
+RECORD,2022-01-12,18:10:59,Example 2,strength,1,10,30.0,kg,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0,none
+RECORD,2022-01-12,18:10:52,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0,none
+RECORD,2022-01-12,18:10:52,Example 2,strength,1,10,20.0,st,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0,none
+RECORD,2022-01-10,21:42:01,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Template 1,1,10,60.0,lb,0,0.0,km,0,60,0,failed
 ```
 
 ## export_BodyParts.csv
