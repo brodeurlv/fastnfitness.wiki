@@ -7,7 +7,8 @@
 * Changes column name "mesure" by "measure" in Body measure csv
 * Programs and Program templates are now exported
 * Weight and Distance in the Record and Program Templates are now output in accordance with there unit and not anymore in a normalized Kg or Km value
-
+* Changes column titles to english words and all capital letters
+* Table header renamed for more sense. Example: EFFontes => RECORD
 
 # Location
 On Database export, files are exported to the Download folder:
@@ -72,8 +73,8 @@ EFfontes,2022-01-10,21:42:01,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
 | TABLE| mandatory  | string | Has to be "EFmachines" |
-| custom_name| mandatory  | string | Name of the body part |
-| custom_picture | optional | string | NOT SUPPORTED YET |
+| CUSTOM_NAME| mandatory  | string | Name of the body part |
+| CUSTOM_PICTURE| optional | string | NOT SUPPORTED YET |
 
 ***
 **Note:** A body part and a muscle is different even is both could be linked. 
@@ -86,31 +87,30 @@ EFfontes,2022-01-10,21:42:01,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program
 ### Example: 
 
 ```
-table,custom_name,custom_picture
-EFbodyparts,Left small finger,
+TABLE,CUSTOM_NAME,CUSTOM_PICTURE
+BODYPART,Left small finger,
 ```
 ## export_BodyMeasures_\<profile\>.csv
 
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
 | TABLE | mandatory  | string | Has to be "EFbodymeasures" |
-| date | mandatory  | date | Date when the measure has been taken. Format YYYY-MM-DD.|
-| BODYPART_LABEL| mandatory  | string | Name of the bodypart in your local language |
-| measure| mandatory  | float | Type of exercise |
-| unit| mandatory | string emum: "cm" or "in" | unit of the measure |
+| DATE| mandatory  | date | Date when the measure has been taken. Format YYYY-MM-DD.|
+| BODYPART_NAME| mandatory  | string | Name of the bodypart in your local language |
+| MEASURE| mandatory  | float | Type of exercise |
+| UNIT| mandatory | string emum: "cm", "in", "kg", "in" | unit of the measure |
 
 ### Example: 
 
 ```
-table,date,bodypart_label,measure,unit
-EFbodymeasures,2022-01-16,Petit doigt,9.0,cm
-EFbodymeasures,2022-01-10,Petit doigt,5.0,cm
-EFbodymeasures,2021-12-08,Poids,24.0,kg
-EFbodymeasures,2021-12-08,Graisse,77.0,%
-EFbodymeasures,2021-12-08,Muscles,41.666664,%
-EFbodymeasures,2021-12-08,Eau,8.333334,%
-EFbodymeasures,2021-12-07,Muscles,173.75,%
-EFbodymeasures,2021-12-07,Eau,8.3,%
+TABLE,DATE,BODYPART_LABEL,MEASURE,UNIT
+BODYMEASURE,2022-01-16,Petit doigt,9.0,cm
+BODYMEASURE,2022-01-10,Petit doigt,5.0,cm
+BODYMEASURE,2021-12-08,Poids,24.0,kg
+BODYMEASURE,2021-12-08,Graisse,77.0,%
+BODYMEASURE,2021-12-08,Muscles,41.666664,%
+BODYMEASURE,2021-12-08,Eau,8.333334,%
+BODYMEASURE,2021-12-07,Muscles,173.75,%
 ```
 
 ## export_Exercises.csv
@@ -118,11 +118,11 @@ EFbodymeasures,2021-12-07,Eau,8.3,%
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
 | TABLE| mandatory  | string | Has to be "EFmachines" |
-| name   | mandatory  | string | Name of the exercise |
-| description | optional | string | Description of the exercise |
-| type| optional | string enum: "strengh", "cardio", "isometric" | Type of exercise |
-| bodyparts| optional | interger list | List of muscles separated by ";". See table below.  |
-| favorites| optional | boolean: "true" or "false" | Is this exercise part of favorite exercises |
+| NAME | mandatory  | string | Name of the exercise |
+| DESCRIPTION | optional | string | Description of the exercise |
+| TYPE | optional | string enum: "strengh", "cardio", "isometric" | Type of exercise |
+| BODYPARTS | optional | interger list | List of muscles separated by ";". See table below.  |
+| FAVORITE | optional | boolean: "true" or "false" | Is this exercise part of favorite exercises |
 
 |Muscles | Number|
 |----|----|
@@ -159,11 +159,11 @@ EFbodymeasures,2021-12-07,Eau,8.3,%
 ### Example: 
 
 ```
-table,name,description,type,bodyparts,favorites
-EFmachines,Example 1,,strength,9;10;12;13,false
-EFmachines,Example 2,,strength,2;5;6;7;11,false
-EFmachines,Iso Machine,,isometric,,true
-EFmachines,NewRecord,,cardio,,false
+TABLE,NAME,DESCRIPTION,TYPE,BODYPARTS,FAVORITE
+EXERCISE,Example 1,,strength,9;10;12;13,false
+EXERCISE,Example 2,,strength,2;5;6;7;11,false
+EXERCISE,Iso Machine,,isometric,,false
+EXERCISE,NewRecord,,cardio,,false
 ```
 
 ## export_Programs.csv
@@ -171,14 +171,14 @@ EFmachines,NewRecord,,cardio,,false
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
 | TABLE| mandatory  |string|Has to be "EFworkout" |
-| name   | mandatory  |string| Name of the program |
-| description | optional |string| Description of the program |
+| NAME | mandatory  |string| Name of the program |
+| DESCRIPTION | optional |string| Description of the program |
 
 ### Example: 
 ```
-table,name,description
-EFworkout,Program 1,Description 1
-EFworkout,Program 2,Description 2
+TABLE,NAME,DESCRIPTION
+PROGRAM,Program 1,Description 1
+PROGRAM,Program 2,Description 2
 ```
 
 ## export_ProgramTemplates.csv
