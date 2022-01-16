@@ -29,7 +29,7 @@ On Database export, files are exported to the Download folder:
 
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
-|table| mandatory  | string | Has to be "EFfontes" |
+|TABLE| mandatory  | string | Has to be "EFfontes" |
 |date| mandatory  | date | Date of the record in YYYY-MM-DD |
 |time| mandatory  | time| Time of the record in HH:MM:SS |
 |machine| mandatory  | string | Name of the exercise |
@@ -71,7 +71,7 @@ EFfontes,2022-01-10,21:42:01,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program
 
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
-| table  | mandatory  | string | Has to be "EFmachines" |
+| TABLE| mandatory  | string | Has to be "EFmachines" |
 | custom_name| mandatory  | string | Name of the body part |
 | custom_picture | optional | string | NOT SUPPORTED YET |
 
@@ -93,7 +93,7 @@ EFbodyparts,Left small finger,
 
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
-| table  | mandatory  | string | Has to be "EFbodymeasures" |
+| TABLE | mandatory  | string | Has to be "EFbodymeasures" |
 | date | mandatory  | date | Date when the measure has been taken. Format YYYY-MM-DD.|
 | BODYPART_LABEL| mandatory  | string | Name of the bodypart in your local language |
 | measure| mandatory  | float | Type of exercise |
@@ -117,7 +117,7 @@ EFbodymeasures,2021-12-07,Eau,8.3,%
 
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
-| table  | mandatory  | string | Has to be "EFmachines" |
+| TABLE| mandatory  | string | Has to be "EFmachines" |
 | name   | mandatory  | string | Name of the exercise |
 | description | optional | string | Description of the exercise |
 | type| optional | string enum: "strengh", "cardio", "isometric" | Type of exercise |
@@ -170,7 +170,7 @@ EFmachines,NewRecord,,cardio,,false
 
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
-| table  | mandatory  |string|Has to be "EFworkout" |
+| TABLE| mandatory  |string|Has to be "EFworkout" |
 | name   | mandatory  |string| Name of the program |
 | description | optional |string| Description of the program |
 
