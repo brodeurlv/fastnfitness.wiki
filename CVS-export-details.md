@@ -37,7 +37,7 @@ On Database export, files are exported to the Download folder:
 |EXERCISE_TYPE| mandatory  | string enum: "strengh", "cardio", "isometric"| Type of Exercise |
 |SETS| mandatory  | integer| Nb of sets |
 |REPS| optional | integer| Nb of repetitions |
-|WEIGHT| optional | float | Weight of strengh exercises with the _**unit**_ unit |
+|WEIGHT| optional | float | Weight of strengh exercises with the _**WEIGHT_UNIT**_ unit |
 |WEIGHT_UNIT| optional | string enum : "kg", "lb", "st" | Weight unit |
 |SECONDS| optional | integer| Duration of isometric exercises |
 |DISTANCE| optional | float | Distance for cardio exercises |
