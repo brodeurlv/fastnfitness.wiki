@@ -6,6 +6,7 @@
 * Changes column name "poids" by "weight" in Record csv
 * Changes column name "mesure" by "measure" in Body measure csv
 * Programs and Program templates are now exported
+* Weight and Distance in the Record and Program Templates are now output in accordance with there unit and not anymore in a normalized Kg or Km value
 
 
 # Location
@@ -26,6 +27,46 @@ On Database export, files are exported to the Download folder:
 
 ## export_Records_\<profile\>.csv
 
+| Field  | Mandatory | Type | Description |
+| -------|------ | -------|------ |
+|table| mandatory  | string | Has to be "EFfontes" |
+|date| mandatory  | date | Date of the record in YYYY-MM-DD |
+|time| mandatory  | time| Time of the record in HH:MM:SS |
+|machine| mandatory  | string | Name of the exercise |
+|type| mandatory  | string enum: "strengh", "cardio", "isometric"| Type of Exercise |
+|SETS| mandatory  | integer| Nb of sets |
+|repetition| optional | integer| Nb of repetitions |
+|WEIGHT| optional | float | Weight of strengh exercises with the _**unit**_ unit |
+|unit| optional | string enum : "kg", "lb", "st" | Weight unit |
+|seconds| optional | integer| Duration of isometric exercises |
+|distance| optional | float | Distance for cardio exercises |
+|distance_unit| optional | string enum : "km", "miles"| Distance unit |
+|duration| optional | integer | Time length for cardio exercises |
+|notes| optional | string | Stored but not displayed in app |
+|RECORD_TYPE| mandatory  | string enum : "free_record", "program_record", "program_template" | "free_record" is a record that has been created from a free workout. "program_record" is a record that has been created from a program workout. "program_template" is a record created from the program editor to tell which exercise needs to be done. |
+|PROGRAM_NAME| optional | string | Name of the program for "program_record" and "program_template". If no program with this name exists then it is created automatically. If there is already a program with this name, then it is added to the program. |
+|TEMPLATE_SETS| optional | integer| Nb of sets |
+|TEMPLATE_REPS| optional | integer| Nb of repetitions |
+|TEMPLATE_WEIGHT| optional | float| Weight for strenght template exercises with the _**TEMPLATE_WEIGHT_UNIT**_ unit  |
+|TEMPLATE_WEIGHT_UNIT| optional | string enum : "kg", "lb", "st" | Weight unit |
+|TEMPLATE_SECONDS| optional | integer| Time length for cardio template exercises  |
+|TEMPLATE_DISTANCE| optional | float | Distance for cardio template exercises |
+|TEMPLATE_DISTANCE_UNIT| optional | string enum : "km", "miles" | Distance unit |
+|TEMPLATE_DURATION| optional | integer| Time length for cardio exercises   |
+|TEMPLATE_REST_TIME| optional | integer | How much time to rest after this exercise |
+|TEMPLATE_ORDER| optional | integer | Order in the program |
+
+
+
+```
+table,date,time,machine,type,sets,repetition,weight,unit,seconds,distance,distance_unit,duration,notes,RECORD_TYPE,program_name,TEMPLATE_SETS,TEMPLATE_REPS,TEMPLATE_WEIGHT,TEMPLATE_WEIGHT_UNIT,TEMPLATE_SECONDS,TEMPLATE_DISTANCE,TEMPLATE_DISTANCE_UNIT,TEMPLATE_DURATION,TEMPLATE_REST_TIME,TEMPLATE_ORDER
+EFfontes,2022-01-12,18:10:59,Example 2,strength,1,10,30.0,kg,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0
+EFfontes,2022-01-12,18:10:52,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0
+EFfontes,2022-01-12,18:10:52,Example 2,strength,1,10,20.0,st,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0
+EFfontes,2022-01-10,21:42:01,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Template 1,1,10,60.0,lb,0,0.0,km,0,60,0
+EFfontes,2022-01-10,21:42:01,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Template 1,1,10,60.0,lb,0,0.0,km,0,60,0
+```
+
 ## export_BodyParts.csv
 
 | Field  | Mandatory | Type | Description |
@@ -37,10 +78,12 @@ On Database export, files are exported to the Download folder:
 ***
 **Note:** A body part and a muscle is different even is both could be linked. 
 
-* A body part is something that you can **measure ** in cm or in (size of the right biceps for example or size of hips).
-* A muscle is something that you can **use ** like quadriceps. The muscle list cannot be edited in the app.
+* A body part is something that you can _measure_ in "cm" or "in" (size of the right biceps for example or size of hips).
+* A muscle is something that you can _use_ like quadriceps. The muscle list cannot be edited in the app.
 
 ***
+
+### Example: 
 
 ```
 table,custom_name,custom_picture
@@ -51,22 +94,23 @@ EFbodyparts,Left small finger,
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
 | table  | mandatory  | string | Has to be "EFbodymeasures" |
-| date | mandatory  | string | Name of the exercise |
-| bodypart_label| optional | string | Description of the exercise |
-| type| optional | enum: "strengh", "cardio", "isometric" | Type of exercise |
-| bodyparts| optional | interger list | List of muscles separated by ";". See table below.  |
-| favorites| optional | boolean: "true" or "false" | Is this exercise part of favorite exercises |
+| date | mandatory  | date | Date when the measure has been taken. Format YYYY-MM-DD.|
+| BODYPART_LABEL| mandatory  | string | Name of the bodypart in your local language |
+| measure| mandatory  | float | Type of exercise |
+| unit| mandatory | string emum: "cm" or "in" | unit of the measure |
+
+### Example: 
 
 ```
-table,date,bodypart_label,mesure,profil_id,unit
-EFbodymeasures,2022-01-16,Petit doigt,9.0,1,cm
-EFbodymeasures,2022-01-10,Petit doigt,5.0,1,cm
-EFbodymeasures,2021-12-08,Poids,24.0,1,kg
-EFbodymeasures,2021-12-08,Graisse,77.0,1,%
-EFbodymeasures,2021-12-08,Muscles,41.666664,1,%
-EFbodymeasures,2021-12-08,Eau,8.333334,1,%
-EFbodymeasures,2021-12-07,Muscles,173.75,1,%
-EFbodymeasures,2021-12-07,Eau,8.3,1,%
+table,date,bodypart_label,measure,unit
+EFbodymeasures,2022-01-16,Petit doigt,9.0,cm
+EFbodymeasures,2022-01-10,Petit doigt,5.0,cm
+EFbodymeasures,2021-12-08,Poids,24.0,kg
+EFbodymeasures,2021-12-08,Graisse,77.0,%
+EFbodymeasures,2021-12-08,Muscles,41.666664,%
+EFbodymeasures,2021-12-08,Eau,8.333334,%
+EFbodymeasures,2021-12-07,Muscles,173.75,%
+EFbodymeasures,2021-12-07,Eau,8.3,%
 ```
 
 ## export_Exercises.csv
@@ -76,7 +120,7 @@ EFbodymeasures,2021-12-07,Eau,8.3,1,%
 | table  | mandatory  | string | Has to be "EFmachines" |
 | name   | mandatory  | string | Name of the exercise |
 | description | optional | string | Description of the exercise |
-| type| optional | enum: "strengh", "cardio", "isometric" | Type of exercise |
+| type| optional | string enum: "strengh", "cardio", "isometric" | Type of exercise |
 | bodyparts| optional | interger list | List of muscles separated by ";". See table below.  |
 | favorites| optional | boolean: "true" or "false" | Is this exercise part of favorite exercises |
 
@@ -111,6 +155,9 @@ EFbodymeasures,2021-12-07,Eau,8.3,1,%
 |SHOULDERS | 26|
 |SIZE | 27|
 |GLUTES | 28|
+
+### Example: 
+
 ```
 table,name,description,type,bodyparts,favorites
 EFmachines,Example 1,,strength,9;10;12;13,false
@@ -127,7 +174,7 @@ EFmachines,NewRecord,,cardio,,false
 | name   | mandatory  |string| Name of the program |
 | description | optional |string| Description of the program |
 
-Example: 
+### Example: 
 ```
 table,name,description
 EFworkout,Program 1,Description 1
