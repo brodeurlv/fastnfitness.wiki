@@ -13,7 +13,7 @@ The exercise list from Fitnotes can be imported into Fast N Fitness, this will m
     notes AS description,
     0 AS type,
     CASE
-                                          /*Fitnotes  => Fast and Fit */
+                                          /*Fitnotes  => Fast and Fitness */
         WHEN category_id = '1'  THEN 10   /*Shoulders => Shoulders    */
         WHEN category_id = '2'  THEN 13   /*Triceps   => Triceps      */
         WHEN category_id = '3'  THEN 2    /*Biceps    => Biceps       */
