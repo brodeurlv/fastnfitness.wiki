@@ -30,7 +30,7 @@ On Database export, files are exported to the Download folder:
 
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
-|TABLE| mandatory  | string | Has to be "EFfontes" |
+|TABLE| mandatory  | string | Has to be "EFfontes" or "RECORD" for records and has to be "TEMPLATE" for program templates|
 |DATE| mandatory  | date | Date of the record in YYYY-MM-DD |
 |TIME| mandatory  | time| Time of the record in HH:MM:SS |
 |EXERCISE| mandatory  | string | Name of the exercise |
@@ -77,7 +77,7 @@ RECORD,2022-01-10,21:42:01,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_r
 
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
-| TABLE| mandatory  | string | Has to be "EFmachines" |
+| TABLE| mandatory  | string | Has to be "EFbodyparts" or "BODYPART"|
 | CUSTOM_NAME| mandatory  | string | Name of the body part |
 | CUSTOM_PICTURE| optional | string | NOT SUPPORTED YET |
 
@@ -99,7 +99,7 @@ BODYPART,Left small finger,
 
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
-| TABLE | mandatory  | string | Has to be "EFbodymeasures" |
+| TABLE | mandatory  | string | Has to be "EFbodymeasures" or "BODYMEASURE"|
 | DATE| mandatory  | date | Date when the measure has been taken. Format YYYY-MM-DD.|
 | BODYPART_NAME| mandatory  | string | Name of the bodypart in your local language |
 | MEASURE| mandatory  | float | Type of exercise |
@@ -122,7 +122,7 @@ BODYMEASURE,2021-12-07,Muscles,173.75,%
 
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
-| TABLE| mandatory  | string | Has to be "EFmachines" |
+| TABLE| mandatory  | string | Has to be "EFmachines" or "EXERCISE"|
 | NAME | mandatory  | string | Name of the exercise |
 | DESCRIPTION | optional | string | Description of the exercise |
 | TYPE | optional | string enum: "strengh", "cardio", "isometric" | Type of exercise |
@@ -175,7 +175,7 @@ EXERCISE,NewRecord,,cardio,,false
 
 | Field  | Mandatory | Type | Description |
 | -------|------ | -------|------ |
-| TABLE| mandatory  |string|Has to be "EFworkout" |
+| TABLE| mandatory  |string| Has to be "EFworkout" or "PROGRAM"|
 | NAME | mandatory  |string| Name of the program |
 | DESCRIPTION | optional |string| Description of the program |
 
@@ -188,4 +188,5 @@ PROGRAM,Program 2,Description 2
 
 ## export_ProgramTemplates.csv
 
-Similar to _export\_Records\_\<profile\>.csv_
+Similar to _export\_Records\_\<profile\>.csv_ 
+but table header has to be "TEMPLATE"
