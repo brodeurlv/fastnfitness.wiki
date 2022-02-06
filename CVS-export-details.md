@@ -46,6 +46,8 @@ On Database export, files are exported to the Download folder:
 |NOTES| optional | string | Stored but not displayed in app |
 |RECORD_TYPE| mandatory  | string enum : "free_record", "program_record", "program_template" | "free_record" is a record that has been created from a free workout. "program_record" is a record that has been created from a program workout. "program_template" is a record created from the program editor to tell which exercise needs to be done. |
 |PROGRAM_NAME| optional | string | Name of the program for "program_record" and "program_template". If no program with this name exists then it is created automatically. If there is already a program with this name, then it is added to the program. |
+|TEMPLATE_REST_TIME| optional | integer | How much time to rest after this exercise |
+|TEMPLATE_ORDER| optional | integer | Order in the program |
 |TEMPLATE_SETS| optional | integer| Nb of sets |
 |TEMPLATE_REPS| optional | integer| Nb of repetitions |
 |TEMPLATE_WEIGHT| optional | float| Weight for strenght template exercises with the _**TEMPLATE_WEIGHT_UNIT**_ unit  |
@@ -54,23 +56,19 @@ On Database export, files are exported to the Download folder:
 |TEMPLATE_DISTANCE| optional | float | Distance for cardio template exercises |
 |TEMPLATE_DISTANCE_UNIT| optional | string enum : "km", "miles" | Distance unit |
 |TEMPLATE_DURATION| optional | integer| Time length for cardio exercises   |
-|TEMPLATE_REST_TIME| optional | integer | How much time to rest after this exercise |
-|TEMPLATE_ORDER| optional | integer | Order in the program |
 |TEMPLATE_RECORD_STATUS| optional | string enum : "success", "failed", "none" | Status of the record |
 
 
 
 ```
-TABLE,DATE,TIME,EXERCISE,EXERCISE_TYPE,SETS,REPS,WEIGHT,WEIGHT_UNIT,SECONDS,DISTANCE,DISTANCE_UNIT,DURATION,NOTES,RECORD_TYPE,PROGRAM_NAME,TEMPLATE_SETS,TEMPLATE_REPS,TEMPLATE_WEIGHT,TEMPLATE_WEIGHT_UNIT,TEMPLATE_SECONDS,TEMPLATE_DISTANCE,TEMPLATE_DISTANCE_UNIT,TEMPLATE_DURATION,TEMPLATE_REST_TIME,TEMPLATE_ORDER,TEMPLATE_RECORD_STATUS
-RECORD,2022-01-16,08:05:19,Iso Machine,isometric,1,0,60.0,lb,60,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0,none
-RECORD,2022-01-15,21:16:09,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Template 1,1,10,60.0,lb,0,0.0,km,0,60,0,success
-RECORD,2022-01-15,21:15:52,NewRecord,cardio,0,0,0.0,kg,0,10.0,km,600000,,program_record,Template 1,0,0,0.0,kg,0,10.0,km,600000,60,0,success
-RECORD,2022-01-12,18:11:05,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Template 1,1,10,60.0,lb,0,0.0,km,0,60,0,success
-RECORD,2022-01-12,18:10:59,Example 2,strength,1,10,30.0,kg,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0,none
-RECORD,2022-01-12,18:10:59,Example 2,strength,1,10,30.0,kg,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0,none
-RECORD,2022-01-12,18:10:52,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0,none
-RECORD,2022-01-12,18:10:52,Example 2,strength,1,10,20.0,st,0,0.0,km,0,,free_record,,0,0,0.0,kg,0,0.0,km,0,0,0,none
-RECORD,2022-01-10,21:42:01,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Template 1,1,10,60.0,lb,0,0.0,km,0,60,0,failed
+TABLE,DATE,TIME,EXERCISE,EXERCISE_TYPE,SETS,REPS,WEIGHT,WEIGHT_UNIT,SECONDS,DISTANCE,DISTANCE_UNIT,DURATION,NOTES,RECORD_TYPE,PROGRAM_NAME,TEMPLATE_REST_TIME,TEMPLATE_ORDER,TEMPLATE_SETS,TEMPLATE_REPS,TEMPLATE_WEIGHT,TEMPLATE_WEIGHT_UNIT,TEMPLATE_SECONDS,TEMPLATE_DISTANCE,TEMPLATE_DISTANCE_UNIT,TEMPLATE_DURATION,TEMPLATE_RECORD_STATUS
+RECORD,2022-02-06,09:17:39,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Program 1,60,2,1,10,60.0,lb,0,0.0,km,0,success
+RECORD,2022-02-06,09:17:38,Example 1,strength,1,10,99.0,kg,0,0.0,km,0,,program_record,Program 1,60,1,1,10,99.0,kg,0,0.0,km,0,success
+RECORD,2022-02-06,09:17:36,Example 0,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Program 1,60,0,1,10,60.0,lb,0,0.0,km,0,success
+RECORD,2022-01-16,16:52:29,Example 1,strength,1,10,50.0,lb,0,0.0,km,0,,program_record,Program 1,60,1,1,10,50.0,lb,0,0.0,km,0,success
+RECORD,2022-01-16,16:52:27,Example 0,strength,1,10,60.0,lb,0,0.0,km,0,,program_record,Program 1,60,0,1,10,60.0,lb,0,0.0,km,0,success
+RECORD,2022-01-16,16:44:23,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,free_record
+RECORD,2022-01-16,08:05:19,Iso Machine,isometric,1,0,60.0,lb,60,0.0,km,0,,free_record
 ```
 
 ## export_BodyParts.csv
@@ -188,5 +186,17 @@ PROGRAM,Program 2,Description 2
 
 ## export_ProgramTemplates.csv
 
-Similar to _export\_Records\_\<profile\>.csv_ 
-but table header has to be "TEMPLATE"
+### Example: 
+```
+TABLE,DATE,TIME,EXERCISE,EXERCISE_TYPE,SETS,REPS,WEIGHT,WEIGHT_UNIT,SECONDS,DISTANCE,DISTANCE_UNIT,DURATION,NOTES,RECORD_TYPE,PROGRAM_NAME,TEMPLATE_REST_TIME,TEMPLATE_ORDER
+TEMPLATE,2022-02-06,09:20:25,Example 3,strength,3,10,33.0,lb,0,0.0,km,0,,program_template,Program 1,60,3
+TEMPLATE,2022-01-10,21:39:53,Example 0,strength,1,10,60.0,lb,0,0.0,km,0,,program_template,Program 3,60,1
+TEMPLATE,2022-01-10,21:39:56,Example 1,strength,1,10,50.0,lb,0,0.0,km,0,,program_template,Program 3,60,2
+TEMPLATE,2022-01-15,21:04:50,NewRecord 4,cardio,0,0,0.0,kg,0,10.0,km,600000,,program_template,Program 3,60,5
+TEMPLATE,2022-01-15,21:04:50,NewRecord 9,cardio,0,0,0.0,kg,0,10.0,km,600000,,program_template,Program 3,60,0
+TEMPLATE,2022-01-10,21:39:58,Example 6,strength,1,10,60.0,lb,0,0.0,km,0,,program_template,Program 3,60,4
+TEMPLATE,2022-01-10,21:39:58,Example 5,strength,1,79,20.0,lb,0,0.0,km,0,,program_template,Program 3,60,3
+TEMPLATE,2022-01-16,16:30:53,Example 2,strength,1,10,60.0,lb,0,0.0,km,0,,program_template,Program 1,60,2
+TEMPLATE,2022-01-16,16:30:49,Example 1,strength,1,10,99.0,kg,0,0.0,km,0,,program_template,Program 1,60,1
+TEMPLATE,2022-01-16,16:30:28,Example 0,strength,1,10,60.0,lb,0,0.0,km,0,,program_template,Program 1,60,0
+```
