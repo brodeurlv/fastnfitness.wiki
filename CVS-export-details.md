@@ -8,7 +8,7 @@
 * Programs and Program templates are now exported
 * Weight and Distance in the Record and Program Templates are now output in accordance with there unit and not anymore in a normalized Kg or Km value
 * Changes column titles to english words and all capital letters
-* Table header renamed for more sense. Example: EFFontes => RECORD
+* Table header renamed for more clarity. Example: EFFontes => RECORD
 
 # Location
 On Database export, files are exported to the Download folder:
