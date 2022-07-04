@@ -1,7 +1,7 @@
 # **WORK IN PROGRESS**
 
 # Changes in 0.20.5
-* Exercise type are now exported in text (0 => strengh, 1 => cardio, 2 => isometric)
+* Exercise type are now exported in text (0 => strength, 1 => cardio, 2 => isometric)
 * Units are now exported in text 
 * Changes column name "poids" by "weight" in Record csv
 * Changes column name "mesure" by "measure" in Body measure csv
@@ -34,10 +34,10 @@ On Database export, files are exported to the Download folder:
 |DATE| mandatory  | date | Date of the record in YYYY-MM-DD |
 |TIME| mandatory  | time| Time of the record in HH:MM:SS |
 |EXERCISE| mandatory  | string | Name of the exercise |
-|EXERCISE_TYPE| mandatory  | string enum: "strengh", "cardio", "isometric"| Type of Exercise |
+|EXERCISE_TYPE| mandatory  | string enum: "strength", "cardio", "isometric"| Type of Exercise |
 |SETS| mandatory  | integer| Nb of sets |
 |REPS| optional | integer| Nb of repetitions |
-|WEIGHT| optional | float | Weight of strengh exercises with the _**WEIGHT_UNIT**_ unit |
+|WEIGHT| optional | float | Weight of strength exercises with the _**WEIGHT_UNIT**_ unit |
 |WEIGHT_UNIT| optional | string enum : "kg", "lb", "st" | Weight unit |
 |SECONDS| optional | integer| Duration of isometric exercises |
 |DISTANCE| optional | float | Distance for cardio exercises |
