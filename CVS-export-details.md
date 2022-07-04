@@ -2,6 +2,9 @@
 
 # Changes in 0.20.5
 * Exercise type are now exported in text
+** 0 => strengh
+** 1 => cardio
+** 2 => isometric
 * Units are now exported in text
 * Changes column name "poids" by "weight" in Record csv
 * Changes column name "mesure" by "measure" in Body measure csv
