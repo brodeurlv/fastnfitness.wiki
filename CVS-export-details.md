@@ -6,7 +6,7 @@
 * Changes column name "poids" by "weight" in Record csv
 * Changes column name "mesure" by "measure" in Body measure csv
 * Programs and Program templates are now exported
-* Weight and Distance in the Record and Program Templates are now output in accordance with there unit and not anymore in a normalized Kg or Km value
+* Weight and Distance in the Record and Program Templates are now output in accordance with their unit and not anymore in a normalized Kg or Km value
 * Changes column titles to english words and all capital letters
 * Table header renamed for more clarity. Example: EFFontes => RECORD
 
@@ -124,7 +124,7 @@ BODYMEASURE,2021-12-07,Muscles,173.75,%
 | NAME | mandatory  | string | Name of the exercise |
 | DESCRIPTION | optional | string | Description of the exercise |
 | TYPE | optional | string enum: "strengh", "cardio", "isometric" | Type of exercise |
-| BODYPARTS | optional | interger list | List of muscles separated by ";". See table below.  |
+| BODYPARTS | optional | integer list | List of muscles separated by ";". See table below.  |
 | FAVORITE | optional | boolean: "true" or "false" | Is this exercise part of favorite exercises |
 
 |Muscles | Number|
