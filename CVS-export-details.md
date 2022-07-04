@@ -123,7 +123,7 @@ BODYMEASURE,2021-12-07,Muscles,173.75,%
 | TABLE| mandatory  | string | Has to be "EFmachines" or "EXERCISE"|
 | NAME | mandatory  | string | Name of the exercise |
 | DESCRIPTION | optional | string | Description of the exercise |
-| TYPE | optional | string enum: "strengh", "cardio", "isometric" | Type of exercise |
+| TYPE | mandatory  | string enum: "strengh", "cardio", "isometric" | Type of exercise |
 | BODYPARTS | optional | integer list | List of muscles separated by ";". See table below.  |
 | FAVORITE | optional | boolean: "true" or "false" | Is this exercise part of favorite exercises |
 
